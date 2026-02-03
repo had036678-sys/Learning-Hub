@@ -489,13 +489,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize
     loadRandomEnglishContent();
-    loadRandomArabicContent(); // Changed from renderArabicContent
-    loadRandomFrenchContent(); // New French content loader
-    startNewChallenge(); // Load initial challenge
+    loadRandomArabicContent();
+    loadRandomFrenchContent();
+    startNewChallenge();
+    displayHighScore();
 
-    document.getElementById('refresh-text-btn').addEventListener('click', loadRandomEnglishContent);
-    document.getElementById('refresh-arabic-btn').addEventListener('click', loadRandomArabicContent); // New listener
-    document.getElementById('refresh-french-btn').addEventListener('click', loadRandomFrenchContent); // New listener
+    // Initialize Lucide
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    document.getElementById('refresh-text-btn').addEventListener('click', () => { loadRandomEnglishContent(); lucide.createIcons(); });
+    document.getElementById('refresh-arabic-btn').addEventListener('click', () => { loadRandomArabicContent(); lucide.createIcons(); });
+    document.getElementById('refresh-french-btn').addEventListener('click', () => { loadRandomFrenchContent(); lucide.createIcons(); });
     document.getElementById('refresh-challenge-btn').addEventListener('click', startNewChallenge);
 });
 
@@ -932,12 +938,38 @@ function checkChallengeAnswers() {
     display.style.display = 'block';
     display.innerHTML = `Your Score: ${score} / 100`;
 
+    // Save High Score
+    const currentHigh = localStorage.getItem('grade9_highscore') || 0;
+    if (score > currentHigh) {
+        localStorage.setItem('grade9_highscore', score);
+        display.innerHTML += ` <span style="color:var(--primary-color)">- New High Score!</span>`;
+        displayHighScore();
+    }
+
     if (score >= 90) display.style.color = '#4ade80';
     else if (score >= 50) display.style.color = '#facc15';
     else display.style.color = '#f87171';
 
     // Scroll to result
     display.scrollIntoView({ behavior: 'smooth' });
+}
+
+function displayHighScore() {
+    const high = localStorage.getItem('grade9_highscore') || 0;
+    const challengeHeader = document.querySelector('#challenge h2');
+    if (challengeHeader) {
+        let scoreEl = document.getElementById('high-score-display');
+        if (!scoreEl) {
+            scoreEl = document.createElement('div');
+            scoreEl.id = 'high-score-display';
+            scoreEl.style.fontSize = '1.2rem';
+            scoreEl.style.color = 'var(--secondary-color)';
+            scoreEl.style.marginTop = '0.5rem';
+            challengeHeader.after(scoreEl);
+        }
+        scoreEl.innerHTML = `<i data-lucide="award" class="inline w-5 h-5 mr-1"></i> High Score: ${high} / 100`;
+        if (window.lucide) lucide.createIcons();
+    }
 }
 
 // Helper
