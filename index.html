@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="glass-container">
+        <header>
+            <h1>Learning Hub</h1>
+            <p>Select your subject to begin</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="english">
+                <span>🇬🇧</span> English
+            </button>
+            <button class="tab-btn" data-tab="arabic">
+                <span>🇱🇧</span> Arabic & Social Studies
+            </button>
+            <button class="tab-btn" data-tab="french">
+                <span>🇫🇷</span> Français
+            </button>
+            <button class="tab-btn" data-tab="challenge">
+                <span>🏆</span> The 100 Challenge
+            </button>
+        </nav>
+
+        <main id="content-area">
+            <!-- English Section -->
+            <section id="english" class="tab-content active">
+                <div class="card-grid">
+                    <article class="reading-card glass-card">
+                        <div class="card-header">
+                            <h2>Reading Comprehension</h2>
+                            <span class="badge" id="topic-badge">Topic Loading...</span>
+                        </div>
+                        <h3 id="english-title">...</h3>
+                        <div class="text-content" id="english-text">
+                            <!-- Text Injected Here -->
+                        </div>
+                        <button class="action-btn" id="refresh-text-btn">🔄 New Topic</button>
+
+                        <div class="questions-section">
+                            <h4>Comprehension Questions</h4>
+                            <div id="english-questions"></div>
+                        </div>
+
+                        <div class="score-section" id="english-score-area"
+                            style="display:none; margin-top: 1rem; padding: 1rem; background: rgba(0,255,0,0.1); border-radius: 8px;">
+                            <h3>Your Score: <span id="english-score-val">0</span>/100</h3>
+                        </div>
+                        <button class="action-btn primary-btn" onclick="checkEnglishAnswers()"
+                            style="margin-top: 1rem; width: 100%;">Submit & Grade</button>
+                    </article>
+
+                    <aside class="sidebar-stack">
+                        <div class="glass-card tool-card">
+                            <h3>Grammar Focus</h3>
+                            <div id="grammar-exercises"></div>
+                        </div>
+                        <div class="glass-card tool-card">
+                            <h3>Writing Prompt</h3>
+                            <div id="writing-prompt"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Arabic Section -->
+            <section id="arabic" class="tab-content" dir="rtl">
+                <div class="card-grid">
+                    <article class="reading-card glass-card">
+                        <div class="card-header">
+                            <h2>اللغة العربية (Arabic Language)</h2>
+                            <span class="badge">أدب / مجتمع</span>
+                        </div>
+                        <h3 id="arabic-title">...</h3>
+                        <div class="text-content arabic-text" id="arabic-text"
+                            style="font-size: 1.3rem; line-height: 2;">
+                            <!-- Arabic text injected here -->
+                        </div>
+                        <button class="action-btn" id="refresh-arabic-btn" style="margin-top: 1rem; width: auto;">🔄 نص
+                            جديد (New Text)</button>
+
+                        <div class="questions-section">
+                            <h4>أسئلة الفهم (Comprehension)</h4>
+                            <div id="arabic-questions"></div>
+                        </div>
+
+                        <div class="score-section" id="arabic-score-area"
+                            style="display:none; margin-top: 1rem; padding: 1rem; background: rgba(0,255,0,0.1); border-radius: 8px;">
+                            <h3>النتيجة: <span id="arabic-score-val">0</span>/100</h3>
+                        </div>
+                        <button class="action-btn primary-btn" onclick="checkArabicAnswers()"
+                            style="margin-top: 1rem; width: 100%;">تصحيح الإجابات (Grade)</button>
+
+                        <div class="questions-section">
+                            <h4>التعبير الكتابي (Composition)</h4>
+                            <div id="arabic-composition"></div>
+                        </div>
+                    </article>
+
+                    <aside class="sidebar-stack">
+                        <div class="glass-card tool-card">
+                            <h3>التاريخ (History)</h3>
+                            <div id="history-questions"></div>
+                        </div>
+                        <div class="glass-card tool-card">
+                            <h3>الجغرافيا (Geography)</h3>
+                            <div id="geography-questions"></div>
+                        </div>
+                        <div class="glass-card tool-card">
+                            <h3>التربية المدنية (Civics)</h3>
+                            <div id="civics-questions"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- French Section -->
+            <section id="french" class="tab-content">
+                <div class="card-grid">
+                    <article class="reading-card glass-card">
+                        <div class="card-header">
+                            <h2>Compréhension Écrite</h2>
+                            <span class="badge" id="fr-topic-badge">Chargement...</span>
+                        </div>
+                        <h3 id="french-title">...</h3>
+                        <div class="text-content" id="french-text">
+                            <!-- Text Injected Here -->
+                        </div>
+                        <button class="action-btn" id="refresh-french-btn">🔄 Nouveau Sujet</button>
+
+                        <div class="questions-section">
+                            <h4>Questions de Compréhension</h4>
+                            <div id="french-questions"></div>
+                        </div>
+
+                        <div class="score-section" id="french-score-area"
+                            style="display:none; margin-top: 1rem; padding: 1rem; background: rgba(0,255,0,0.1); border-radius: 8px;">
+                            <h3>Votre Score: <span id="french-score-val">0</span>/100</h3>
+                        </div>
+                        <button class="action-btn primary-btn" onclick="checkFrenchAnswers()"
+                            style="margin-top: 1rem; width: 100%;">Soumettre et Noter</button>
+                    </article>
+
+                    <aside class="sidebar-stack">
+                        <div class="glass-card tool-card">
+                            <h3>Focus Grammaire</h3>
+                            <div id="fr-grammar-exercises"></div>
+                        </div>
+                        <div class="glass-card tool-card">
+                            <h3>Sujet d'Écriture</h3>
+                            <div id="fr-writing-prompt"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            <section id="challenge" class="tab-content" dir="rtl">
+                <div class="glass-card" style="text-align: center;">
+                    <h2>🏆 تحدي الـ 100 سؤال (The 100 Challenge) 🏆</h2>
+
+                    <div
+                        style="display: inline-block; background: rgba(74, 222, 128, 0.2); border: 1px solid #4ade80; color: #4ade80; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.85rem; margin-bottom: 1rem;">
+                        ✨ جديد: 60+ سؤال عن لبنان والقوى الأمنية ✨
+                    </div>
+
+                    <p style="color: var(--text-dim); margin-bottom: 1.5rem;">اختبر معلوماتك العامة في التاريخ (لبنان
+                        والعالم)، الجغرافيا، والتربية!</p>
+
+                    <button class="action-btn primary-btn" id="refresh-challenge-btn"
+                        style="margin-bottom: 1rem; width: 100%; max-width: 300px; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--text-light);">
+                        🔄 تحديث الأسئلة (Refresh Questions)
+                    </button>
+
+                    <div id="challenge-container"
+                        style="text-align: right; max-height: 60vh; overflow-y: auto; padding-left: 1rem;">
+                        <!-- Questions injected here -->
+                    </div>
+
+                    <div class="sticky-footer"
+                        style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                        <button class="action-btn primary-btn" onclick="checkChallengeAnswers()"
+                            style="font-size: 1.2rem; padding: 1rem 3rem;">أرسل الإجابات (Submit)</button>
+                        <div id="challenge-score"
+                            style="margin-top: 1rem; font-size: 1.5rem; font-weight: bold; display: none;"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
